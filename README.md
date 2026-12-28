@@ -6,7 +6,7 @@
 
 Tools for the ZTE MC801A (HyperBox 5G) router:
 
-* **Browser dashboard:** overlays the router's web page and unlocks settings the stock interface hides – DNS servers, band locking, network mode – plus detailed signal values.
+* **Browser dashboard:** overlays the router's web page and unlocks settings the stock interface hides – DNS servers (IPv4 & IPv6), band locking, network mode – plus detailed signal values.
 * **Home Assistant:** sensors for signal, cell, throughput and configuration, a watchdog that reboots the router when the connection is dead, and a DNS check per AdGuard Home/Pi-hole instance.
 * **API reference:** verified goform field names, the login and token procedure, and known pitfalls.
 
@@ -17,9 +17,9 @@ It solves the problem that many routers provided by ISPs (like Telekom, O2, etc.
 
 ### Features
 
-* **Live Dashboard:** Detailed real-time information on network, signal values (RSRP, SINR, etc.), temperatures, and system.
+* **Live Dashboard:** Detailed real-time information on network (including active IPv4 and IPv6 DNS servers), signal values (RSRP, SINR, etc.), temperatures, and system.
 * **Simple Overview:** A beginner-friendly summary of the most important status indicators, which evaluates reception and performance in easy-to-understand terms.
-* **Advanced Control:** Network Mode, Band Locking, and router reboot. DNS settings can be changed directly via the UI, ideal for use with **AdGuard Home** or **Pi-hole**. The currently active network mode and band lock are shown.
+* **Advanced Control:** Network Mode, Band Locking, and router reboot. Both IPv4 and IPv6 DNS settings can be changed directly via the UI, ideal for use with **AdGuard Home** or **Pi-hole** on dual-stack connections. The currently active network mode and band lock are shown.
 * **Userscript:** Optionally loads automatically with Tampermonkey/Violentmonkey after you log in – no more pasting into the console.
 * **Multilingual:** The entire interface can be switched between German and English with a click (selection is saved).
 * **No Installation Needed:** Runs temporarily in the browser without modifying the router's firmware.
@@ -47,7 +47,7 @@ It solves the problem that many routers provided by ISPs (like Telekom, O2, etc.
 
 The dashboard will immediately appear in the top right corner of the page.
 
-**Note on changing DNS:** The script keeps the PDP type, APN and credentials of the active APN profile and only changes the DNS servers. The profile is saved as a manual APN profile.
+**Note on changing DNS:** The script keeps the PDP type, APN and credentials of the active APN profile and only changes the DNS servers. Both IPv4 and IPv6 DNS can be configured independently (leaving a field empty or entering `AUTO` resets only that protocol to the ISP default). On dual-stack connections (e.g. Telekom `internet.v6.telekom`), make sure to set both IPv4 and IPv6 DNS so queries don't bypass your ad blocker via IPv6. The profile is saved as a manual APN profile.
 
 ### Acknowledgements & Credits
 
@@ -72,7 +72,7 @@ Use of this script is entirely at **your own risk**. The author of this reposito
 
 Werkzeuge für den Router ZTE MC801A (HyperBox 5G):
 
-* **Browser-Dashboard:** blendet sich über die Weboberfläche des Routers und macht Einstellungen zugänglich, die die Standard-Oberfläche versteckt – DNS-Server, Band-Locking, Netzmodus – plus detaillierte Signalwerte.
+* **Browser-Dashboard:** blendet sich über die Weboberfläche des Routers und macht Einstellungen zugänglich, die die Standard-Oberfläche versteckt – DNS-Server (IPv4 & IPv6), Band-Locking, Netzmodus – plus detaillierte Signalwerte.
 * **Home Assistant:** Sensoren für Signal, Zelle, Durchsatz und Konfiguration, ein Watchdog, der den Router bei toter Verbindung neu startet, und ein DNS-Check pro AdGuard-Home-/Pi-hole-Instanz.
 * **API-Referenz:** geprüfte goform-Feldnamen, Login- und Token-Verfahren und bekannte Stolperfallen.
 
@@ -80,9 +80,9 @@ Es löst das Problem, dass viele von Providern (wie Telekom, o2, etc.) bereitges
 
 ### Features
 
-* **Live-Dashboard:** Detaillierte Echtzeit-Informationen zu Netzwerk, Signalwerten (RSRP, SINR, etc.), Temperaturen und System.
+* **Live-Dashboard:** Detaillierte Echtzeit-Informationen zu Netzwerk (inkl. aktiver IPv4- und IPv6-DNS-Server), Signalwerten (RSRP, SINR, etc.), Temperaturen und System.
 * **Einfache Übersicht:** Eine anfängerfreundliche Zusammenfassung der wichtigsten Status-Indikatoren, die den Empfang und die Leistung in verständlichen Worten bewertet.
-* **Erweiterte Steuerung:** Network Mode, Band Locking und Neustart des Routers. Die DNS-Einstellungen können direkt über die Oberfläche geändert werden, ideal für die Nutzung mit **AdGuard Home** oder **Pi-hole**. Der aktive Netzmodus und die aktuelle Band-Sperre werden angezeigt.
+* **Erweiterte Steuerung:** Network Mode, Band Locking und Neustart des Routers. Sowohl IPv4- als auch IPv6-DNS-Einstellungen können direkt über die Oberfläche geändert werden – ideal für die Nutzung mit **AdGuard Home** oder **Pi-hole** an Dual-Stack-Anschlüssen. Der aktive Netzmodus und die aktuelle Band-Sperre werden angezeigt.
 * **Userscript:** Lädt sich auf Wunsch mit Tampermonkey/Violentmonkey nach dem Login automatisch – kein Einfügen in die Konsole mehr.
 * **Mehrsprachig:** Die gesamte Oberfläche ist per Klick zwischen Deutsch und Englisch umschaltbar (Auswahl wird gespeichert).
 * **Keine Installation nötig:** Läuft temporär im Browser, ohne die Router-Firmware zu verändern.
@@ -110,7 +110,7 @@ Es löst das Problem, dass viele von Providern (wie Telekom, o2, etc.) bereitges
 
 Das Dashboard erscheint sofort oben rechts auf der Seite.
 
-**Hinweis zur DNS-Änderung:** Das Skript übernimmt PDP-Typ, APN und Zugangsdaten des aktiven APN-Profils und ändert nur die DNS-Server. Das Profil wird dabei als manuelles APN-Profil gespeichert.
+**Hinweis zur DNS-Änderung:** Das Skript übernimmt PDP-Typ, APN und Zugangsdaten des aktiven APN-Profils und ändert nur die DNS-Server. IPv4- und IPv6-DNS lassen sich unabhängig voneinander setzen (ein leeres Feld oder `AUTO` setzt nur das jeweilige Protokoll auf die Provider-Vorgabe zurück). An Dual-Stack-Anschlüssen (z. B. Telekom `internet.v6.telekom`) sollten beide Protokolle angepasst werden, damit Anfragen nicht über IPv6 am AdBlocker vorbeilaufen. Das Profil wird dabei als manuelles APN-Profil gespeichert.
 
 ### Danksagung & Credits
 
