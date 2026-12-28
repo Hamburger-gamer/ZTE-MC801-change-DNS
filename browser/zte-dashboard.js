@@ -330,21 +330,73 @@
     $('#zte-editor-cancel, #zte-modal-overlay').on('click', function() {
         $('#zte-modal-overlay, #zte-editor-modal').fadeOut(200);
     });
+    
+const DNS_PRESETS = {
+    "": { label: "-- Anbieter wählen (optional) --", v4: ["", ""], v6: ["", ""] },
+    adguard: {
+        label: "AdGuard DNS (Werbe- & Tracker-Blocker)",
+        v4: ["94.140.14.14", "94.140.15.15"],
+        v6: ["2a10:50c0::ad1:ff", "2a10:50c0::ad2:ff"]
+    },
+    cloudflare: {
+        label: "Cloudflare (1.1.1.1)",
+        v4: ["1.1.1.1", "1.0.0.1"],
+        v6: ["2606:4700:4700::1111", "2606:4700:4700::1001"]
+    },
+    cloudflare_sec: {
+        label: "Cloudflare Malware-Schutz (1.1.1.2)",
+        v4: ["1.1.1.2", "1.0.0.2"],
+        v6: ["2606:4700:4700::1112", "2606:4700:4700::1002"]
+    },
+    google: {
+        label: "Google Public DNS (8.8.8.8)",
+        v4: ["8.8.8.8", "8.8.4.4"],
+        v6: ["2001:4860:4860::8888", "2001:4860:4860::8844"]
+    },
+    quad9: {
+        label: "Quad9 (Malware-Blocker, 9.9.9.9)",
+        v4: ["9.9.9.9", "149.112.112.112"],
+        v6: ["2620:fe::fe", "2620:fe::9"]
+    },
+    auto: {
+        label: "Provider Auto-DNS (Zurücksetzen)",
+        v4: ["AUTO", ""],
+        v6: ["AUTO", ""]
+    }
+};
 
     /* --- EDITOR LAUNCHERS --- */
-    window.zte_show_dns_editor = function(currentDns1, currentDns2, currentV6Dns1, currentV6Dns2) {
-        const T = translations[localStorage.getItem('zteDashboardLanguage') || 'de'];
-        const content = `
-            <label>IPv4 ${T.dnsPrimary}</label><input type="text" id="dns-input-1" value="${currentDns1 || ''}" placeholder="192.168.0.2">
-            <label style="margin-top:8px; display:block;">IPv4 ${T.dnsSecondary}</label><input type="text" id="dns-input-2" value="${currentDns2 || ''}" placeholder="1.1.1.1">
-            <hr style="border:0; border-top:1px solid #4a5568; margin:14px 0;">
-            <label>IPv6 ${T.dnsPrimary}</label><input type="text" id="dns-v6-input-1" value="${currentV6Dns1 || ''}" placeholder="2a10:50c0::ad1:ff">
-            <label style="margin-top:8px; display:block;">IPv6 ${T.dnsSecondary}</label><input type="text" id="dns-v6-input-2" value="${currentV6Dns2 || ''}" placeholder="2a10:50c0::ad2:ff">
-        `;
-        zte_show_editor(T.dnsEditorTitle, T.dnsEditorDesc, content, function() {
-            zte_perform_dns_change();
-        });
-    };
+window.zte_show_dns_editor = function(currentDns1, currentDns2, currentV6Dns1, currentV6Dns2) {
+    const T = translations[localStorage.getItem('zteDashboardLanguage') || 'de'];
+    const optionsHtml = Object.entries(DNS_PRESETS)
+        .map(([key, p]) => `<option value="${key}">${esc(p.label)}</option>`)
+        .join('');
+
+    const content = `
+        <label>DNS-Vorlage</label>
+        <select id="dns-preset-select" style="width:100%; background:#2d3748; border:1px solid #718096; color:#e2e8f0; padding:8px; border-radius:5px; box-sizing:border-box; margin-top:5px; margin-bottom:12px;">
+            ${optionsHtml}
+        </select>
+        <label>IPv4 ${T.dnsPrimary}</label><input type="text" id="dns-input-1" value="${esc(currentDns1 || '')}" placeholder="192.168.0.2">
+        <label style="margin-top:8px; display:block;">IPv4 ${T.dnsSecondary}</label><input type="text" id="dns-input-2" value="${esc(currentDns2 || '')}" placeholder="1.1.1.1">
+        <hr style="border:0; border-top:1px solid #4a5568; margin:14px 0;">
+        <label>IPv6 ${T.dnsPrimary}</label><input type="text" id="dns-v6-input-1" value="${esc(currentV6Dns1 || '')}" placeholder="2a10:50c0::ad1:ff">
+        <label style="margin-top:8px; display:block;">IPv6 ${T.dnsSecondary}</label><input type="text" id="dns-v6-input-2" value="${esc(currentV6Dns2 || '')}" placeholder="2a10:50c0::ad2:ff">
+    `;
+
+    zte_show_editor(T.dnsEditorTitle, T.dnsEditorDesc, content, function() {
+        zte_perform_dns_change();
+    });
+
+    $('#dns-preset-select').on('change', function() {
+        const p = DNS_PRESETS[this.value];
+        if (!p || !this.value) return;
+        $('#dns-input-1').val(p.v4[0]);
+        $('#dns-input-2').val(p.v4[1]);
+        $('#dns-v6-input-1').val(p.v6[0]);
+        $('#dns-v6-input-2').val(p.v6[1]);
+    });
+};
     
     window.zte_show_band_editor = function(type) {
         const T = translations[localStorage.getItem('zteDashboardLanguage') || 'de'];
