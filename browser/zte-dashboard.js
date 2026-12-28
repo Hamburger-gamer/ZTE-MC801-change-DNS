@@ -186,7 +186,7 @@
     );
     $("body").append(dashboard);
 
-    var siginfo = "wan_active_band,wan_active_channel,wan_lte_ca,wan_apn,wan_ipaddr,cell_id,nr5g_cell_id,dns_mode,prefer_dns_manual,standby_dns_manual,network_type,network_provider_fullname,rmcc,rmnc,lte_rsrq,lte_rssi,lte_rsrp,lte_snr,lte_ca_pcell_band,lte_ca_pcell_bandwidth,lte_multi_ca_scell_info,Z5g_SINR,Z5g_rsrp,nr5g_pci,nr5g_action_channel,nr5g_action_band,pm_sensor_mdm,pm_modem_5g,wa_inner_version,cr_version,net_select,lte_band_lock,nr5g_nsa_band_lock";
+    var siginfo = "wan_active_band,wan_active_channel,wan_lte_ca,wan_apn,wan_ipaddr,cell_id,nr5g_cell_id,dns_mode,prefer_dns_manual,standby_dns_manual,ipv6_dns_mode,ipv6_prefer_dns_manual,ipv6_standby_dns_manual,network_type,network_provider_fullname,rmcc,rmnc,lte_rsrq,lte_rssi,lte_rsrp,lte_snr,lte_ca_pcell_band,lte_ca_pcell_bandwidth,lte_multi_ca_scell_info,Z5g_SINR,Z5g_rsrp,nr5g_pci,nr5g_action_channel,nr5g_action_band,pm_sensor_mdm,pm_modem_5g,wa_inner_version,cr_version,net_select,lte_band_lock,nr5g_nsa_band_lock";
 
     // Werte vom Router nie ungefiltert ins HTML
     function esc(v) {
@@ -260,8 +260,8 @@
                         #zte-pro-dashboard button:hover { background: #718096; }
                         #zte-pro-dashboard button.active { background: #63b3ed; color: #1a202c; font-weight: bold; border-color: #63b3ed; }
                         #zte-pro-dashboard .info-table { width: 100%; border-collapse: collapse; }
-                        #zte-pro-dashboard .info-table td { padding: 5px 0; border-bottom: 1px solid #4a5568; vertical-align: top; }
-                        #zte-pro-dashboard .info-table td:first-child { font-weight: 500; color: #a0aec0; width: 120px; }
+                        #zte-pro-dashboard .info-table td { padding: 5px 0; border-bottom: 1px solid #4a5568; vertical-align: top; word-break: break-all; }
+                        #zte-pro-dashboard .info-table td:first-child { font-weight: 500; color: #a0aec0; width: 125px; word-break: normal; }
                         #zte-pro-dashboard .signal-block { margin-top: 10px; border: 1px solid #4a5568; border-radius: 5px; padding: 8px; }
                         #zte-editor-modal input { width: 100%; background: #2d3748; border: 1px solid #718096; color: #e2e8f0; padding: 8px; border-radius: 5px; box-sizing: border-box; margin-top: 5px; }
                         .zte-toast { visibility: hidden; min-width: 250px; background-color: #333; color: #fff; text-align: center; border-radius: 8px; padding: 16px; position: fixed; z-index: 10002; right: 30px; top: 30px; font-size: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
@@ -275,10 +275,10 @@
                         <a href="#" onclick="window.zte_toggleLanguage('en'); return false;" class="${currentLang === 'en' ? 'active' : ''}">EN</a>
                     </div>
                     <div class="zte-section"><div class="zte-section-title" data-section="overview" onclick="window.zte_toggle_section(this)">${T.simpleOverview}</div><div class="zte-section-content" style="display: ${collapsedSections.has('overview') ? 'none' : 'block'};"><table class="info-table"><tr><td>${T.receptionStrength}:</td><td style="font-weight:bold; color:${rsrpRating.color};">${T[rsrpRating.text]}</td></tr><tr><td>${T.signalQuality}:</td><td style="font-weight:bold; color:${sinrRating.color};">${T[sinrRating.text]}</td></tr><tr><td>${T.networkType}:</td><td>${netzwerkText}</td></tr><tr><td>${T.performance}:</td><td>${performanceText}</td></tr></table></div></div>
-                    <div class="zte-section"><div class="zte-section-title" data-section="network" onclick="window.zte_toggle_section(this)">${T.networkDetails}</div><div class="zte-section-content" style="display: ${collapsedSections.has('network') ? 'none' : 'block'};"><table class="info-table"><tr><td>${T.provider}:</td><td>${esc(d.network_provider_fullname || '-')}</td></tr><tr><td>${T.connection}:</td><td>${esc(d.network_type || '-')}</td></tr><tr><td>${T.wanIP}:</td><td>${esc(d.wan_ipaddr || '-')}</td></tr><tr><td>${T.apn}:</td><td>${esc(d.wan_apn || '-')}</td></tr><tr><td>${cellInfo.type || T.cell}:</td><td>${cellInfo.id || '-'} | ${T.sector}: ${cellInfo.sector || '-'}</td></tr><tr><td>${T.dnsPrimary}:</td><td>${esc(d.prefer_dns_manual || 'Auto')}</td></tr><tr><td>${T.dnsSecondary}:</td><td>${esc(d.standby_dns_manual || 'Auto')}</td></tr></table></div></div>
+                    <div class="zte-section"><div class="zte-section-title" data-section="network" onclick="window.zte_toggle_section(this)">${T.networkDetails}</div><div class="zte-section-content" style="display: ${collapsedSections.has('network') ? 'none' : 'block'};"><table class="info-table"><tr><td>${T.provider}:</td><td>${esc(d.network_provider_fullname || '-')}</td></tr><tr><td>${T.connection}:</td><td>${esc(d.network_type || '-')}</td></tr><tr><td>${T.wanIP}:</td><td>${esc(d.wan_ipaddr || '-')}</td></tr><tr><td>${T.apn}:</td><td>${esc(d.wan_apn || '-')}</td></tr><tr><td>${cellInfo.type || T.cell}:</td><td>${cellInfo.id || '-'} | ${T.sector}: ${cellInfo.sector || '-'}</td></tr><tr><td>IPv4 ${T.dnsPrimary}:</td><td>${esc(d.prefer_dns_manual || 'Auto')}</td></tr><tr><td>IPv4 ${T.dnsSecondary}:</td><td>${esc(d.standby_dns_manual || 'Auto')}</td></tr><tr><td>IPv6 ${T.dnsPrimary}:</td><td>${esc(d.ipv6_prefer_dns_manual || 'Auto')}</td></tr><tr><td>IPv6 ${T.dnsSecondary}:</td><td>${esc(d.ipv6_standby_dns_manual || 'Auto')}</td></tr></table></div></div>
                     <div class="zte-section"><div class="zte-section-title" data-section="signal" onclick="window.zte_toggle_section(this)">${T.signalDetails}</div><div class="zte-section-content" style="display: ${collapsedSections.has('signal') ? 'none' : 'block'};"><div class="signal-block"><b>LTE Primary (${d.lte_ca_pcell_band || 'B?'}, ${d.lte_ca_pcell_bandwidth || '?MHz'})</b><table class="info-table"><tr><td>RSRP/RSRQ:</td><td>${d.lte_rsrp || 'N/A'} dBm / ${d.lte_rsrq || 'N/A'} dB</td></tr><tr><td>SINR/RSSI:</td><td>${d.lte_snr || 'N/A'} dB / ${d.lte_rssi || 'N/A'} dBm</td></tr></table></div>${ca_cells.map(c => `<div class="signal-block"><b>LTE CA (${'B'+c.band}, ${c.bw}Mhz)</b><table class="info-table"><tr><td>PCI:</td><td>${c.pci}</td></tr></table></div>`).join('')}<div class="signal-block"><b>5G (${d.nr5g_action_band || 'N?'})</b><table class="info-table"><tr><td>RSRP/SINR:</td><td>${d.Z5g_rsrp || 'N/A'} dBm / ${d.Z5g_SINR || 'N/A'} dB</td></tr><tr><td>PCI/ARFCN:</td><td>${d.nr5g_pci || 'N/A'} / ${d.nr5g_action_channel || 'N/A'}</td></tr></table></div></div></div>
                     <div class="zte-section"><div class="zte-section-title" data-section="system" onclick="window.zte_toggle_section(this)">${T.systemDetails}</div><div class="zte-section-content" style="display: ${collapsedSections.has('system') ? 'none' : 'block'};"><table class="info-table"><tr><td>${T.temp4G5G}:</td><td>${d.pm_sensor_mdm || 'N/A'}°C / ${d.pm_modem_5g || 'N/A'}°C</td></tr><tr><td>${T.firmware}:</td><td>${esc(d.wa_inner_version || '-')}</td></tr><tr><td>${T.configVer}:</td><td>${esc(d.cr_version || '-')}</td></tr></table><div class="zte-button-row" style="margin-top:10px;"><button onclick="window.zte_show_reboot_confirm()">&#10227; ${T.reboot}</button></div></div></div>
-                    <div class="zte-section"><div class="zte-section-title" data-section="actions" onclick="window.zte_toggle_section(this)">${T.actions}</div><div class="zte-section-content" style="display: ${collapsedSections.has('actions') ? 'none' : 'block'};"><b>${T.networkMode}</b><div class="zte-button-row"><button id="btn-mode-auto" onclick="window.zte_set_net_mode('WL_AND_5G')">4G/5G Auto</button><button id="btn-mode-nsa" onclick="window.zte_set_net_mode('LTE_AND_5G')">5G NSA</button><button id="btn-mode-4g" onclick="window.zte_set_net_mode('Only_LTE')">4G</button></div><b style="display:block; margin-top:10px;">${T.bandLock5G}</b><div style="color:#a0aec0;">${T.current}: ${esc((d.nr5g_nsa_band_lock || '-').split(',').join('+'))}</div><div class="zte-button-row"><button id="btn-5g-auto" onclick="window.zte_nrbandselection('AUTO')">${T.reset}</button><button id="btn-5g-n78" onclick="window.zte_nrbandselection('78')">N78</button><button id="btn-5g-n28" onclick="window.zte_nrbandselection('28')">N28</button><button id="btn-5g-n28-78" onclick="window.zte_nrbandselection('28+78')">N28+78</button><button onclick="window.zte_show_band_editor('5G')">${T.manual}</button></div><b style="display:block; margin-top:10px;">${T.bandLock4G}</b><div style="color:#a0aec0;">${T.current}: ${esc(decodeLteMask(d.lte_band_lock) || '-')}</div><div class="zte-button-row"><button id="btn-4g-auto" onclick="window.zte_ltebandselection('AUTO')">${T.reset}</button><button id="btn-4g-1-3-7-20" onclick="window.zte_ltebandselection('1+3+7+20')">1+3+7+20</button><button onclick="window.zte_show_band_editor('4G')">${T.manual}</button></div><b style="display:block; margin-top:10px;">${T.configuration}</b><div class="zte-button-row"><button id="btn-dns-change" onclick="window.zte_show_dns_editor('${esc(d.prefer_dns_manual)}','${esc(d.standby_dns_manual)}')">${T.changeDNS}</button><button id="btn-dns-auto" onclick="window.zte_reset_dns()">${T.dnsAuto}</button></div></div></div>
+                    <div class="zte-section"><div class="zte-section-title" data-section="actions" onclick="window.zte_toggle_section(this)">${T.actions}</div><div class="zte-section-content" style="display: ${collapsedSections.has('actions') ? 'none' : 'block'};"><b>${T.networkMode}</b><div class="zte-button-row"><button id="btn-mode-auto" onclick="window.zte_set_net_mode('WL_AND_5G')">4G/5G Auto</button><button id="btn-mode-nsa" onclick="window.zte_set_net_mode('LTE_AND_5G')">5G NSA</button><button id="btn-mode-4g" onclick="window.zte_set_net_mode('Only_LTE')">4G</button></div><b style="display:block; margin-top:10px;">${T.bandLock5G}</b><div style="color:#a0aec0;">${T.current}: ${esc((d.nr5g_nsa_band_lock || '-').split(',').join('+'))}</div><div class="zte-button-row"><button id="btn-5g-auto" onclick="window.zte_nrbandselection('AUTO')">${T.reset}</button><button id="btn-5g-n78" onclick="window.zte_nrbandselection('78')">N78</button><button id="btn-5g-n28" onclick="window.zte_nrbandselection('28')">N28</button><button id="btn-5g-n28-78" onclick="window.zte_nrbandselection('28+78')">N28+78</button><button onclick="window.zte_show_band_editor('5G')">${T.manual}</button></div><b style="display:block; margin-top:10px;">${T.bandLock4G}</b><div style="color:#a0aec0;">${T.current}: ${esc(decodeLteMask(d.lte_band_lock) || '-')}</div><div class="zte-button-row"><button id="btn-4g-auto" onclick="window.zte_ltebandselection('AUTO')">${T.reset}</button><button id="btn-4g-1-3-7-20" onclick="window.zte_ltebandselection('1+3+7+20')">1+3+7+20</button><button onclick="window.zte_show_band_editor('4G')">${T.manual}</button></div><b style="display:block; margin-top:10px;">${T.configuration}</b><div class="zte-button-row"><button id="btn-dns-change" onclick="window.zte_show_dns_editor('${esc(d.prefer_dns_manual)}','${esc(d.standby_dns_manual)}','${esc(d.ipv6_prefer_dns_manual)}','${esc(d.ipv6_standby_dns_manual)}')">${T.changeDNS}</button><button id="btn-dns-auto" onclick="window.zte_reset_dns()">${T.dnsAuto}</button></div></div></div>
                 `;
                 $('#zte-dynamic-content').html(content);
                 
@@ -291,7 +291,7 @@
                     $('#btn-mode-4g').addClass('active');
                 }
 
-                if (d.dns_mode === 'manual') {
+                if (d.dns_mode === 'manual' || d.ipv6_dns_mode === 'manual') {
                     $('#btn-dns-change').addClass('active');
                 } else {
                     $('#btn-dns-auto').addClass('active');
@@ -332,13 +332,18 @@
     });
 
     /* --- EDITOR LAUNCHERS --- */
-    window.zte_show_dns_editor = function(currentDns1, currentDns2) {
+    window.zte_show_dns_editor = function(currentDns1, currentDns2, currentV6Dns1, currentV6Dns2) {
         const T = translations[localStorage.getItem('zteDashboardLanguage') || 'de'];
         const content = `
-            <label>${T.dnsPrimary}</label><input type="text" id="dns-input-1" value="${currentDns1 || ''}" placeholder="192.168.0.2">
-            <label style="margin-top:10px; display:block;">${T.dnsSecondary}</label><input type="text" id="dns-input-2" value="${currentDns2 || ''}" placeholder="1.1.1.1">
+            <label>IPv4 ${T.dnsPrimary}</label><input type="text" id="dns-input-1" value="${currentDns1 || ''}" placeholder="192.168.0.2">
+            <label style="margin-top:8px; display:block;">IPv4 ${T.dnsSecondary}</label><input type="text" id="dns-input-2" value="${currentDns2 || ''}" placeholder="1.1.1.1">
+            <hr style="border:0; border-top:1px solid #4a5568; margin:14px 0;">
+            <label>IPv6 ${T.dnsPrimary}</label><input type="text" id="dns-v6-input-1" value="${currentV6Dns1 || ''}" placeholder="2a10:50c0::ad1:ff">
+            <label style="margin-top:8px; display:block;">IPv6 ${T.dnsSecondary}</label><input type="text" id="dns-v6-input-2" value="${currentV6Dns2 || ''}" placeholder="2a10:50c0::ad2:ff">
         `;
-        zte_show_editor(T.dnsEditorTitle, T.dnsEditorDesc, content, zte_perform_dns_change);
+        zte_show_editor(T.dnsEditorTitle, T.dnsEditorDesc, content, function() {
+            zte_perform_dns_change();
+        });
     };
     
     window.zte_show_band_editor = function(type) {
@@ -371,8 +376,8 @@
     };
 
     window.zte_reset_dns = function() {
-        zte_perform_dns_change('auto', '', '');
-    }
+        zte_perform_dns_change('auto', '', '', 'auto', '', '');
+    };
     
     // Speichert nur andere DNS-Server. Alle übrigen Werte des aktiven APN-Profils
     // (PDP-Typ, APN, IPv6-APN, Zugangsdaten, Profilname) werden vorher gelesen und
@@ -381,12 +386,25 @@
     // Parameter wie in der Router-eigenen Oberfläche (js/service.js, APN_PROC_EX).
     var APN_FIELDS = "wa_inner_version,cr_version,RD,m_profile_name,profile_name,pdp_type,pdp_type_roaming,wan_apn,ppp_auth_mode,ppp_username,ppp_passwd,ipv6_wan_apn,ipv6_pdp_type,ipv6_ppp_auth_mode,ipv6_ppp_username,ipv6_ppp_passwd,ipv6_dns_mode,ipv6_prefer_dns_manual,ipv6_standby_dns_manual";
 
-    window.zte_perform_dns_change = function(mode, primary, secondary) {
+    window.zte_perform_dns_change = function(mode4, primary4, secondary4, mode6, primary6, secondary6) {
         var T = translations[localStorage.getItem('zteDashboardLanguage') || 'de'];
-        var dns_mode = mode || 'manual';
-        var primary_dns = primary !== undefined ? primary : $('#dns-input-1').val().trim();
-        var secondary_dns = secondary !== undefined ? secondary : $('#dns-input-2').val().trim();
-        if (primary_dns.toLowerCase() === 'auto' || primary_dns === '') dns_mode = 'auto';
+        var dns_mode = mode4 || 'manual';
+        var primary_dns = primary4 !== undefined ? primary4 : ($('#dns-input-1').val() || '').trim();
+        var secondary_dns = secondary4 !== undefined ? secondary4 : ($('#dns-input-2').val() || '').trim();
+        if (primary_dns.toLowerCase() === 'auto' || primary_dns === '') {
+            dns_mode = 'auto';
+            primary_dns = '';
+            secondary_dns = '';
+        }
+
+        var ipv6_dns_mode = mode6 || 'manual';
+        var ipv6_primary_dns = primary6 !== undefined ? primary6 : ($('#dns-v6-input-1').val() || '').trim();
+        var ipv6_secondary_dns = secondary6 !== undefined ? secondary6 : ($('#dns-v6-input-2').val() || '').trim();
+        if (ipv6_primary_dns.toLowerCase() === 'auto' || ipv6_primary_dns === '') {
+            ipv6_dns_mode = 'auto';
+            ipv6_primary_dns = '';
+            ipv6_secondary_dns = '';
+        }
         
         $.ajax({ type: "GET", url: "/goform/goform_get_cmd_process", data: { cmd: APN_FIELDS, multi_data: "1" }, dataType: "json",
             success: function(a) {
@@ -402,8 +420,8 @@
                 }
                 if (pdp_type !== 'IP') {
                     $.extend(save, { ipv6_wan_apn: a.ipv6_wan_apn || a.wan_apn, ipv6_ppp_auth_mode: a.ipv6_ppp_auth_mode, ipv6_ppp_username: a.ipv6_ppp_username,
-                        ipv6_ppp_passwd: a.ipv6_ppp_passwd, ipv6_dns_mode: a.ipv6_dns_mode || 'auto', ipv6_prefer_dns_manual: a.ipv6_prefer_dns_manual,
-                        ipv6_standby_dns_manual: a.ipv6_standby_dns_manual });
+                        ipv6_ppp_passwd: a.ipv6_ppp_passwd, ipv6_dns_mode: ipv6_dns_mode, ipv6_prefer_dns_manual: ipv6_primary_dns,
+                        ipv6_standby_dns_manual: ipv6_secondary_dns });
                 }
                 $.ajax({ type: "POST", url: "/goform/goform_set_cmd_process", data: save,
                     success: function() {
